@@ -1,20 +1,22 @@
 version: 2.1
 jobs:
-  hello-world-zero:
-    docker:
-      - image: cimg/base:stable
-    resource_class: small
+  hello-arm-zero:
+    machine:
+      image: ubuntu-2404:current
+      docker_layer_caching: false
+    resource_class: arm.medium.gen2
     steps:
       - run:
-          name: One isolated Hello World
-          command: timeout 20s bash -c 'echo Hello, CircleCI zero-cost smoke!'
+          name: Confirm ARM64 and two CPUs
+          command: |
+            timeout 20s bash -euc 'test "$(uname -m)" = aarch64; test "$(nproc)" = 2; printf "ARM64=%s CPU=%s\n" "$(uname -m)" "$(nproc)"; echo "Hello, CircleCI ARM zero-cost smoke!"'
           no_output_timeout: 1m
 workflows:
-  smoke:
+  arm-smoke:
     jobs:
-      - hello-world-zero:
+      - hello-arm-zero:
           filters:
             branches:
-              only: circleci-project-setup
+              only: ci-circle-arm-smoke-20261229
             tags:
               ignore: /.*/
