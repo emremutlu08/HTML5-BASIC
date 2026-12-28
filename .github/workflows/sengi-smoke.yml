@@ -1,0 +1,16 @@
+name: Sengi synthetic smoke
+on:
+  push:
+    branches:
+      - sengi-smoke-20261228
+permissions:
+  contents: read
+jobs:
+  hello:
+    runs-on: sengi-basic-2-ubuntu-2404
+    timeout-minutes: 2
+    steps:
+      - name: Hello world
+        run: |
+          echo 'Hello World from Sengi'
+          uname -srm
