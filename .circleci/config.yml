@@ -1,0 +1,20 @@
+version: 2.1
+jobs:
+  hello-world-zero:
+    docker:
+      - image: cimg/base:stable
+    resource_class: small
+    steps:
+      - run:
+          name: One isolated Hello World
+          command: timeout 20s bash -c 'echo Hello, CircleCI zero-cost smoke!'
+          no_output_timeout: 1m
+workflows:
+  smoke:
+    jobs:
+      - hello-world-zero:
+          filters:
+            branches:
+              only: circleci-project-setup
+            tags:
+              ignore: /.*/
